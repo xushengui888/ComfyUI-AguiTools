@@ -66,6 +66,16 @@ A set of batch media-processing nodes for ComfyUI: bulk image loading, AI-powere
 
 ---
 
+## 关于作者 / Author & Contact
+
+- 哔哩哔哩主页 / Bilibili：https://space.bilibili.com/314163979
+- 微信号 / WeChat：`DesignStar_XSG`
+
+欢迎交流 ComfyUI 工作流、AI 绘画与批量媒体处理；使用本插件遇到问题，也可以通过以上方式联系我。
+Feel free to reach out about ComfyUI workflows, AI art, or batch media processing — or if you run into any issues with this plugin.
+
+---
+
 ## 许可证 / License
 
 MIT
