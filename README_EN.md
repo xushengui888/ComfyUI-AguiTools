@@ -15,6 +15,7 @@ A set of batch media-processing nodes for ComfyUI: bulk image loading, AI-powere
 | **阿贵-图片缩放** (Image Resize) | Resizes by preset ratios (1:1, 4:3, 16:9, 21:9, ...) or custom size, with stretch / crop / pad modes and short or long edge control. |
 | **阿贵-媒体保存器** (Media Saver) | Batch saving in PNG/JPEG/WEBP/GIF/BMP/JFIF/HEIF/AVIF; transparent or solid background, optional alpha-channel export, prefix/suffix, auto-increment to avoid overwriting. |
 | **阿贵-彩图转黑白** (Color to Grayscale) | Converts color images to grayscale using the standard luma formula `Y = 0.299R + 0.587G + 0.114B`. |
+| **阿贵-节点开关（禁用/忽略）** (Node Gate) | Frontend-only virtual node: a single boolean switch controls both nodes connected to its "可选连接" port and node groups matched by keyword. `Mute` = mode 2 (downstream gets no data); `Bypass` = mode 4 (data passes through). Connect a boolean node to the "启用" socket for live sync. |
 
 ---
 
@@ -34,9 +35,10 @@ A set of batch media-processing nodes for ComfyUI: bulk image loading, AI-powere
    pip install -r requirements.txt
    ```
 
-3. Restart ComfyUI and find all nodes under the **阿贵-专属工具箱** category.
+3. Restart ComfyUI and find all nodes under the **阿贵-专属工具箱** category. The frontend extension (`js/node_gate.js`) loads on restart; press `Ctrl+F5` if your browser has cached assets.
 
 > On first use of the background-removal node, `transparent-background` downloads its model weights automatically — keep your network available.
+> **Node Gate** is a frontend-only virtual node: it does not enter the backend execution queue and only changes the target nodes' `mode`.
 
 ---
 
