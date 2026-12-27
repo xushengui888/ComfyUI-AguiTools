@@ -1,0 +1,11 @@
+torch
+numpy
+Pillow
+transparent-background>=1.2.9
+opencv-python
+pillow-heif
+psd-tools
+
+# 扣图核心库 transparent-background
+# pillow-heif HEIC 和 AVIF 支持库
+# psd-tools 支持加载PSD文件
