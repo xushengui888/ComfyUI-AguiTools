@@ -38,6 +38,6 @@ class AGUI_NodeGate:
 
 
 NODE_CLASS_MAPPINGS = {"AGUI_NodeGate": AGUI_NodeGate}
-NODE_DISPLAY_NAME_MAPPINGS = {"AGUI_NodeGate": "阿贵-节点开关（禁用/忽略）"}
+NODE_DISPLAY_NAME_MAPPINGS = {"AGUI_NodeGate": "阿贵-节点开关2.0"}
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]
