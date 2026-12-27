@@ -16,6 +16,7 @@ A set of batch media-processing nodes for ComfyUI: bulk image loading, AI-powere
 | **阿贵-媒体保存器** (Media Saver) | Batch saving in PNG/JPEG/WEBP/GIF/BMP/JFIF/HEIF/AVIF; transparent or solid background, optional alpha-channel export, prefix/suffix, auto-increment to avoid overwriting. |
 | **阿贵-彩图转黑白** (Color to Grayscale) | Converts color images to grayscale using the standard luma formula `Y = 0.299R + 0.587G + 0.114B`. |
 | **阿贵-节点开关2.0** (Node Gate) | Frontend-only virtual node: a single boolean switch controls both nodes connected to its "可选连接" port and node groups matched by keyword. `Mute` = mode 2 (downstream gets no data); `Bypass` = mode 4 (data passes through). Connect a boolean node to the "启用" socket for live sync. |
+| **阿贵❤️清理缓存** (Clear Cache) | Pass-through node that can be inserted anywhere in a workflow without breaking links. Two boolean switches trigger ComfyUI's native `unload_models` and `free_memory` flags — same as the ComfyUI-Manager buttons. No extra dependencies. |
 
 ---
 
