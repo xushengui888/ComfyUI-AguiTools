@@ -41,6 +41,24 @@ A set of batch media-processing nodes for ComfyUI: bulk image loading, AI-powere
 > On first use of the background-removal node, `transparent-background` downloads its model weights automatically — keep your network available.
 > **Node Gate** is a frontend-only virtual node: it does not enter the backend execution queue and only changes the target nodes' `mode`.
 
+### Troubleshooting model download (mainland China)
+
+On first run, the background-removal node fetches `transparent-background` weights (~170 MB) from HuggingFace, which may time out from mainland China. Either:
+
+- Use a mirror before first run:
+
+  ```bash
+  set HF_ENDPOINT=https://hf-mirror.com
+  ```
+
+- Or download the weights manually into the `transparent-background` cache folder (on Windows usually `%USERPROFILE%\.cache\transparent-background\`) — check the error message for the exact filename.
+
+If `pip` is slow, add a mirror index:
+
+```bash
+pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+```
+
 ---
 
 ## Requirements
@@ -57,9 +75,12 @@ A set of batch media-processing nodes for ComfyUI: bulk image loading, AI-powere
 
 ## Example Workflow
 
-`example_workflows/阿贵批量扣图工作流.json` is a complete example: bulk load → fast background removal → batch save.
+Two examples are in `example_workflows/` — drag a JSON file into ComfyUI to load:
 
-Load the workflow by dragging this JSON file into ComfyUI.
+- **极简批量扣图工作流.json**: minimal starter with three nodes — bulk load → fast background removal → batch save.
+- **阿贵批量扣图工作流.json**: full example with more parameter options.
+
+> After loading, set the "加载文件路径" (input folder) on the Media Loader and the output folder on the Media Saver to your own paths.
 
 ---
 

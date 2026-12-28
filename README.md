@@ -41,6 +41,24 @@
 > 首次使用「阿贵-极速扣图」时，`transparent-background` 会自动下载模型权重，请保持网络畅通。
 > 「阿贵-节点开关2.0」是前端虚拟节点，不进入后端执行队列，仅修改目标节点的 `mode`。
 
+### 国内网络排障（模型权重下载失败）
+
+「阿贵-极速扣图」首次运行会从 HuggingFace 拉取 `transparent-background` 的权重（约 170MB），国内直连可能超时。可选以下任一方式：
+
+- 设置镜像后重试：
+
+  ```bash
+  set HF_ENDPOINT=https://hf-mirror.com
+  ```
+
+- 或手动下载权重放到 `transparent-background` 的缓存目录（Windows 通常为 `%USERPROFILE%\.cache\transparent-background\`），具体文件名以报错提示为准。
+
+安装依赖时若 `pip` 较慢，可加国内镜像源：
+
+```bash
+pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+```
+
 ---
 
 ## 依赖
@@ -57,9 +75,12 @@
 
 ## 示例工作流
 
-`example_workflows/阿贵批量扣图工作流.json` 是一个完整示例：批量加载 → 极速扣图 → 批量保存。
+`example_workflows/` 下提供两个示例，在 ComfyUI 中拖入 JSON 文件即可加载：
 
-在 ComfyUI 中拖入该 JSON 文件即可加载工作流。
+- **极简批量扣图工作流.json**：最小可用示例，三个节点串起「批量加载 → 极速扣图 → 批量保存」，适合快速上手。
+- **阿贵批量扣图工作流.json**：完整示例，含更多参数配置。
+
+> 加载后请把「阿贵-媒体加载器」的「加载文件路径」改成你自己的图片文件夹，并设置「阿贵-媒体保存器」的输出目录。
 
 ---
 

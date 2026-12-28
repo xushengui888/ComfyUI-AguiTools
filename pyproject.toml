@@ -1,0 +1,22 @@
+[project]
+name = "agui-tools"
+version = "3.0.0"
+description = "ComfyUI 专属媒体工具箱：批量加载、AI 极速抠图、图片缩放、批量保存、彩图转黑白 | Batch media toolkit for ComfyUI"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "Pillow",
+  "transparent-background>=1.2.9",
+  "opencv-python",
+  "pillow-heif",
+  "psd-tools",
+]
+
+[project.urls]
+Repository = "https://github.com/xushengui888/ComfyUI-AguiTools"
+Documentation = "https://github.com/xushengui888/ComfyUI-AguiTools#readme"
+
+[tool.comfy]
+PublisherId = "xushengui888"
+DisplayName = "AguiTools 专属媒体工具箱"

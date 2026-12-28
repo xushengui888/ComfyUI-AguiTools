@@ -16,6 +16,17 @@ env/
 *.onnx
 *.safetensors
 
+# 凭据 / 环境
+.env
+token.txt
+*_key.txt
+*token*.txt
+config.json
+
+# 输出目录
+output/
+*.log
+
 # 系统文件
 .DS_Store
 Thumbs.db
